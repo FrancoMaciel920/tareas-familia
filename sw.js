@@ -1,4 +1,4 @@
-const CACHE = 'tareas-v1'
+const CACHE = 'tareas-v2'
 const PROPIOS = ['./', 'index.html', 'estilos.css', 'app.js', 'logica.js', 'config.js', 'datos.js', 'demo.js',
   'manifest.webmanifest', 'vendor/supabase.js', 'iconos/icono-180.png', 'iconos/icono-192.png', 'iconos/icono-512.png']
 

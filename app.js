@@ -30,9 +30,9 @@ function toast(texto) {
 }
 
 function mensaje(e) {
-  if (!navigator.onLine || /fetch|network|load failed/i.test(e?.message)) return 'Sin conexión. Probá de nuevo cuando vuelva.'
   // P0001: errores que la base ya redacta para la persona
   if (e?.code === 'P0001') return e.message
+  if (!navigator.onLine || /fetch|network|load failed/i.test(e?.message)) return 'Sin conexión. Probá de nuevo cuando vuelva.'
   if (/invalid login/i.test(e?.message)) return 'El correo o la contraseña no coinciden.'
   if (/already registered/i.test(e?.message)) return 'Ya hay una cuenta con ese correo. Entrá.'
   return 'No se pudo. Probá de nuevo.'
@@ -310,7 +310,10 @@ async function activarAvisos() {
   // primero el permiso: iOS solo lo pide dentro del toque
   if (await Notification.requestPermission() !== 'granted') throw Object.assign(new Error('No diste permiso para los avisos.'), { code: 'P0001' })
   const reg = await navigator.serviceWorker.ready
-  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(CONFIG.vapid) })
+  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(CONFIG.vapid) }).catch(e => {
+    // falla dentro del teléfono (Brave, sin servicios de Google): sin el motivo no hay forma de ayudar
+    throw Object.assign(new Error(`El navegador no pudo conectarse con su servicio de avisos. Detalle: ${e.name}, ${e.message}`), { code: 'P0001' })
+  })
   await datos.guardarSuscripcion(sub.toJSON())
 }
 
