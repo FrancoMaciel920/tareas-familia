@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tareas en familia</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tareas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main id="phone">
+ <div id="view"></div>
+ <div id="menu" class="glass" hidden></div>
+ <form id="send" class="glass" autocomplete="off" hidden>
+  <div id="opts">
+   <fieldset><legend class="sr">¿Para quién es?</legend><div id="to"></div></fieldset>
+   <label class="hour">Hora (opcional)<input id="when" type="time"></label>
+  </div>
+  <p id="serr" class="err" role="alert" hidden></p>
+  <div class="line"><input id="what" type="text" maxlength="140" enterkeyhint="send" aria-label="Escribir una tarea" placeholder="Escribí una tarea"><button id="go" disabled aria-label="Enviar tarea"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5v-13M4.5 9 10 3.5 15.5 9"/></svg></button></div>
+ </form>
+ <div id="toast" class="glass" hidden></div>
+ <p id="say" class="sr" aria-live="polite"></p>
+</main>
+<dialog id="hoja" aria-labelledby="ht"></dialog>
+<script src="vendor/supabase.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
